@@ -1,0 +1,11 @@
+dash
+gunicorn
+pandas
+numpy
+scikit-learn==1.5.2
+dash 
+plotly 
+matplotlib
+seaborn
+umap-learn
+streamlit

@@ -1,0 +1,16 @@
+# Big Data Bowl tracking data (~2.8GB) — download from Kaggle
+train/
+*.csv
+!logreg_coefficients.csv
+!outputs/*.csv
+input_2023_*.csv
+output_2023_*.csv
+tracking_*.csv
+input_data_clean.csv
+
+# Python / macOS
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
