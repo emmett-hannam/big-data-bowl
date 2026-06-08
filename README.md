@@ -40,21 +40,38 @@ outputs/                small metrics summaries
 requirements.txt        dependencies
 ```
 
+## Sample data (so the app runs out of the box)
+
+The real tracking dataset (~2.8 GB) isn't committed, so this repo ships a small **synthetic** sample that
+matches the real schema. The files `input_data_clean.csv`, `tracking_simplified_2023_all_weeks.csv`, and
+`knn.csv` (≈128 KB total, 48 fake plays) are committed so `streamlit run streamlitapp.py` works immediately.
+
+⚠️ These are **randomly generated placeholders**, not real football data — they exist to exercise the apps and
+notebooks, not to produce meaningful predictions. Regenerate them anytime with:
+
+```bash
+python make_sample_data.py    # pure stdlib, no dependencies
+```
+
+For real results, download the [Kaggle dataset](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-prediction/data)
+into a local `train/` directory and re-run the pipeline.
+
 ## Run
 
 ```bash
 pip install -r requirements.txt
-# download the Kaggle data into a local train/ dir (see Kaggle link above), then:
-python target_model.py
-streamlit run streamlitapp.py
+python make_sample_data.py        # writes the synthetic sample CSVs (already committed)
+streamlit run streamlitapp.py     # explore predictions on the sample data
+# python target_model.py          # train the targeting model (needs real Kaggle data in train/)
 ```
 
 ## Team (DS 6021, Fall 2025)
 
-A group project; contributions by area:
-- **Emmett** — logistic-regression targeting model (`target_model.py`)
+A group project; team members and their main contributions:
+- **Emmett Hannam** — logistic-regression targeting model (`target_model.py`)
 - **Jeff** — PCA / K-means / PCR, plus t-SNE & UMAP hyperparameter tuning, and EDA
 - **Jarrett** — linear regression and the dashboard
+- **Weston Williams** — modeling & analysis
 
 *The heavy tracking data and the original `.git` history are excluded from this portfolio import; the code,
-notebooks, and figures tell the full story.*
+notebooks, figures, and synthetic sample data tell the full story.*
